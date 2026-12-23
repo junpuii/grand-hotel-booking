@@ -27,7 +27,7 @@ Website đặt phòng và quản lý khách sạn xây dựng bằng **PHP 8**, 
 - **Session hardening**: `use_strict_mode`, cookie `HttpOnly`, `SameSite=Lax`, tự tái tạo `session_id` khi đăng nhập.
 - **Rate limiting** giới hạn tần suất request (`check_rate_limit`).
 - **Apache `.htaccess`**: chặn duyệt thư mục, chặn truy cập trực tiếp vào `config/`, `database/`, `includes/`, dotfiles và cấm chạy script trong `assets/uploads/`.
-- **App Secret tách riêng**: đọc từ biến môi trường `APP_SECRET` hoặc tự sinh khóa cục bộ `config/.app_secret.key` (đã loại khỏi Git).
+- **App Secret tách riêng**: đọc từ biến môi trường `APP_SECRET` hoặc tự sinh khóa cục bộ `config/.app_secret.key`.
 
 ---
 
@@ -48,12 +48,13 @@ grand-hotel-booking/
 ├── assets/         # CSS, JS, hình ảnh và thư mục uploads (đã chặn thực thi script)
 ├── config/         # Kết nối CSDL, xác thực session và cấu hình app secret
 ├── database/       # File SQL khởi tạo cấu trúc + dữ liệu mẫu (hotel_db.sql)
-├── docs/           # Ảnh chụp giao diện phục vụ README
+├── docs/           # Ảnh chụp giao diện
 ├── includes/       # Header, footer, helper functions, Database wrapper
 ├── index.php       # Trang chủ
 ├── rooms.php       # Danh sách phòng
 ├── room-detail.php # Chi tiết phòng
 ├── booking.php     # Đặt phòng
+├── booking-success.php # Xác nhận đặt phòng thành công
 ├── check-booking.php # Tra cứu & hủy đặt phòng
 ├── services.php    # Dịch vụ
 ├── about.php       # Giới thiệu
@@ -61,7 +62,7 @@ grand-hotel-booking/
 ```
 
 ### Các bảng dữ liệu chính (`database/hotel_db.sql`)
-`users`, `room_categories`, `rooms`, `room_specifications`, `room_inventory`, `services`, `bookings`, `booking_items`, `payments`, `contacts` *(đi kèm dữ liệu mẫu giả lập để chạy thử ngay)*.
+`users`, `room_categories`, `rooms`, `room_specifications`, `room_inventory`, `services`, `bookings`, `booking_items`, `payments`, `contacts` *(kèm dữ liệu mẫu để chạy thử)*.
 
 ---
 
@@ -88,8 +89,6 @@ grand-hotel-booking/
    - Trang khách hàng: `http://localhost/grand-hotel-booking/`
    - Trang quản trị: `http://localhost/grand-hotel-booking/admin/`
 
-> Lưu ý: `grand-hotel-booking` dùng **PHP + MySQL** nên không chạy trực tiếp trên GitHub Pages (chỉ hỗ trợ web tĩnh). Để deploy demo online, dùng hosting hỗ trợ PHP 8 + MySQL.
-
 ---
 
 ## Ảnh giao diện
@@ -110,7 +109,9 @@ grand-hotel-booking/
 ![Đăng nhập hệ thống](docs/screenshots/06-admin-login.png)
 
 ---
-Đây là sản phẩm đầu tay của em, nếu có thắc mắc hay có nhu cầu làm một trang website thì anh/chị liên hệ em dưới đây
+
+Đây là sản phẩm đầu tay của em, nếu có thắc mắc hay có nhu cầu làm một trang website thì anh/chị liên hệ em dưới đây.
+
 ## Liên hệ
 
 - **Tác giả:** Jun Bùi
