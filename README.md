@@ -115,3 +115,5 @@ grand-hotel-booking/
 
 - **Tác giả:** Jun Bùi
 - **GitHub:** [github.com/junpuii](https://github.com/junpuii)
+- **Số điện thoại:** 0943786864
+- **Email:** junbui1809@gmail.com
