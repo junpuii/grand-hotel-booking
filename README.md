@@ -110,7 +110,7 @@ grand-hotel-booking/
 ![Đăng nhập hệ thống](docs/screenshots/06-admin-login.png)
 
 ---
-
+Đây là sản phẩm đầu tay của em, nếu có thắc mắc hay có nhu cầu làm một trang website thì anh/chị liên hệ em dưới đây
 ## Liên hệ
 
 - **Tác giả:** Jun Bùi
