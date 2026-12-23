@@ -1,0 +1,30 @@
+# Secrets & environment
+.env
+.env.*
+config/.app_secret.key
+*.key
+*.pem
+
+# User uploaded files (keep security .htaccess)
+assets/uploads/*
+!assets/uploads/.htaccess
+
+# Logs & backups
+*.log
+*.bak
+*.old
+*.orig
+*.tmp
+*.swp
+
+# Editor / AI tool / OS artifacts
+.aider*
+.vscode/
+.idea/
+.agent/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Academic reports / temporary notes (if placed locally)
+minhchung/

@@ -1,0 +1,4743 @@
+/* ==========================================================================
+   GRAND HOTEL x DESIGNBOOKMARK MOTION SUITE
+   Curated luxury micro-interactions inspired by designbookmark.com/motion
+   ========================================================================== */
+
+:root {
+  --db-ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --db-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --db-ease-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --db-gold-glow: rgba(184, 150, 90, 0.14);
+  --db-gold-ring: rgba(184, 150, 90, 0.28);
+}
+
+/* ==========================================================================
+   1. Luxury Champagne Brass Scroll Progress Hairline (.db-scroll-progress)
+   ========================================================================== */
+.db-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #9e7b40 0%, #d4b47c 50%, #b8965a 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+  box-shadow: 0 0 10px rgba(184, 150, 90, 0.42);
+}
+
+/* ==========================================================================
+   2. Stretchy Spring Nav Indicator (.main-nav ul.db-nav-spring)
+   ========================================================================== */
+.main-nav ul.db-nav-spring {
+  position: relative;
+}
+
+.main-nav ul.db-nav-spring a::after {
+  display: none !important;
+}
+
+.db-nav-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--secondary-gradient);
+  box-shadow: 0 2px 8px rgba(184, 150, 90, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.42s var(--db-ease-spring),
+    width 0.38s var(--db-ease-spring),
+    opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+.db-nav-indicator.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. Spring Button Physics & Gold Sheen Sweep
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.36s var(--db-ease-spring),
+    box-shadow 0.28s var(--db-ease-out),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    filter 0.22s ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.965) !important;
+  transition-duration: 0.1s;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -110%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s var(--db-ease-out);
+  pointer-events: none;
+}
+
+.btn-gold:hover::before {
+  left: 145%;
+}
+
+/* ==========================================================================
+   4. Ambient Spotlight Cursor Follower (.db-spotlight)
+   ========================================================================== */
+.db-spotlight:not(.quick-booking-card) {
+  position: relative;
+}
+
+.db-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--db-spot-x, 50%) var(--db-spot-y, 50%),
+    rgba(184, 150, 90, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.db-spotlight.is-spot-active::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. Hero Editorial Entrance (Immediate CTA visibility, zero delay)
+   ========================================================================== */
+.hero-content.db-hero-ready > div {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* ==========================================================================
+   6. Stretchy Filter Sidebar Highlight (rooms.php)
+   ========================================================================== */
+.filter-sidebar .filter-item {
+  position: relative;
+  padding: 7px 10px;
+  margin: 0 -10px;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 0.24s var(--db-ease-out),
+    transform 0.32s var(--db-ease-spring),
+    color 0.2s ease;
+}
+
+.filter-sidebar .filter-item:hover {
+  background-color: rgba(184, 150, 90, 0.08);
+  transform: translateX(4px);
+}
+
+.filter-sidebar .filter-item:has(input:checked) {
+  background-color: rgba(184, 150, 90, 0.12);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. Springy Form Fields & Validation Feedback
+   ========================================================================== */
+.quick-search-form input,
+.quick-search-form select,
+.booking-form-card input,
+.booking-form-card select,
+.booking-form-card textarea,
+.contact-card input,
+.contact-card select,
+.contact-card textarea,
+.quick-booking-card input,
+.quick-booking-card select {
+  transition:
+    border-color 0.24s ease,
+    box-shadow 0.32s var(--db-ease-spring),
+    transform 0.32s var(--db-ease-spring),
+    background-color 0.22s ease;
+}
+
+.quick-search-form input:focus,
+.quick-search-form select:focus,
+.booking-form-card input:focus,
+.booking-form-card select:focus,
+.booking-form-card textarea:focus,
+.contact-card input:focus,
+.contact-card select:focus,
+.contact-card textarea:focus,
+.quick-booking-card input:focus,
+.quick-booking-card select:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3.5px var(--db-gold-ring);
+}
+
+/* ==========================================================================
+   8. Live Price Pop & Tabular Numeric Polish
+   ========================================================================== */
+#calc-grand-total,
+#calc-room-subtotal,
+#detail-subtotal-price,
+.stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes dbPricePop {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.db-price-pop {
+  display: inline-block;
+  animation: dbPricePop 0.44s var(--db-ease-spring);
+}
+
+/* ==========================================================================
+   9. Testimonial Star Shimmer & Live Radar Status Dot
+   ========================================================================== */
+.testimonial-card .testimonial-rating {
+  display: inline-flex;
+  gap: 2px;
+  transition: transform 0.38s var(--db-ease-spring), filter 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-rating {
+  transform: scale(1.06);
+  filter: drop-shadow(0 2px 6px rgba(184, 150, 90, 0.35));
+}
+
+.db-radar-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  margin-right: 7px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.db-radar-dot::after,
+.badge-success.db-radar-live::before {
+  animation: dbRadarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.db-radar-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 185, 129, 0.55);
+}
+
+@keyframes dbRadarPing {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  80%, 100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   10. Morphing Spring Command Palette Search (.nav-cmd-anchor · Header)
+   Exact springs: W (300/26), H (240/24), O (300/28), Row Y (300/26), Row O (300/28), HL (420/30)
+   Anchored right:0 top:0 so expanding panel NEVER shifts adjacent Header buttons
+   ========================================================================== */
+:root {
+  --pal-w: 300 26;
+  --pal-h: 240 24;
+  --pal-o: 300 28;
+  --pal-row-y: 300 26;
+  --pal-row-o: 300 28;
+  --pal-hl: 420 30;
+}
+
+.nav-cmd-anchor {
+  position: relative;
+  width: clamp(175px, 14vw, 210px);
+  height: 38px;
+  flex-shrink: 0;
+  z-index: 1200;
+}
+
+@media (min-width: 1081px) and (max-width: 1366px) {
+  .nav-cmd-anchor {
+    width: 124px;
+    height: 35px;
+  }
+  .nav-cmd-pal {
+    height: 35px;
+  }
+  .nav-cmd-trig {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .nav-cmd-trig kbd {
+    display: none;
+  }
+}
+
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .nav-cmd-anchor {
+    width: 36px;
+    height: 34px;
+  }
+  .nav-cmd-pal {
+    height: 34px;
+  }
+  .nav-cmd-trig {
+    padding: 0;
+    justify-content: center;
+  }
+  .nav-cmd-ph {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav-cmd-anchor {
+    display: none !important;
+  }
+}
+
+.nav-cmd-pal {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(184, 150, 90, 0.32);
+  overflow: hidden;
+  font-family: var(--font-family, 'Be Vietnam Pro', system-ui, sans-serif);
+  box-shadow: 0 4px 14px -4px rgba(13, 21, 32, 0.06);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.24s ease, border-radius 0.24s ease;
+  box-sizing: border-box;
+  will-change: auto;
+}
+
+.nav-cmd-pal:hover {
+  background: #ffffff;
+  border-color: rgba(158, 123, 64, 0.55);
+  box-shadow: 0 8px 22px -6px rgba(13, 21, 32, 0.10);
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open) {
+  background: rgba(13, 21, 32, 0.36);
+  border-color: rgba(247, 244, 239, 0.26);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open):hover {
+  background: rgba(13, 21, 32, 0.56);
+  border-color: rgba(184, 150, 90, 0.65);
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open) .nav-cmd-trig {
+  color: #f7f4ef;
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open) .nav-cmd-trig svg {
+  color: #d4b47c;
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open) .nav-cmd-ph {
+  color: rgba(247, 244, 239, 0.78);
+}
+
+body.page-index .site-header:not(.scrolled) .nav-cmd-pal:not(.is-open) kbd {
+  color: #f7f4ef;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.nav-cmd-pal.is-open {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(184, 150, 90, 0.45);
+  box-shadow:
+    0 20px 50px -12px rgba(13, 21, 32, 0.16),
+    0 4px 16px -4px rgba(13, 21, 32, 0.06),
+    0 0 0 1px rgba(184, 150, 90, 0.12);
+}
+
+.nav-cmd-pal svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.nav-cmd-trig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--primary-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  will-change: opacity;
+  white-space: nowrap;
+}
+
+.nav-cmd-trig svg {
+  color: var(--secondary-hover);
+}
+
+.nav-cmd-ph {
+  flex: 1;
+  text-align: left;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-cmd-pal kbd {
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(13, 21, 32, 0.05);
+  border: 1px solid rgba(13, 21, 32, 0.12);
+  border-radius: 6px;
+  padding: 2px 6px;
+  line-height: 1.3;
+  flex: none;
+}
+
+.nav-cmd-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(390px, calc(100vw - 32px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-cmd-box.on {
+  pointer-events: auto;
+}
+
+.nav-cmd-q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--secondary-hover);
+  border-bottom: 1px solid rgba(13, 21, 32, 0.08);
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.nav-cmd-pal .nav-cmd-q input,
+.nav-cmd-pal .nav-cmd-q input:hover,
+.nav-cmd-pal .nav-cmd-q input:focus,
+.nav-cmd-pal .nav-cmd-q input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 0 !important;
+  height: 36px !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--primary-color);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nav-cmd-q input::placeholder {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.nav-cmd-q kbd {
+  cursor: pointer;
+  font-size: 10.5px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-cmd-q kbd:hover {
+  background: rgba(184, 150, 90, 0.14);
+  border-color: rgba(184, 150, 90, 0.45);
+  color: var(--primary-color);
+}
+
+.main-nav.is-cmd-clearing {
+  will-change: transform, opacity, filter;
+  pointer-events: none !important;
+}
+
+.nav-cmd-res {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  height: 216px;
+  overflow: hidden;
+}
+
+.nav-cmd-res li {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color);
+  will-change: transform, opacity;
+  cursor: pointer;
+  z-index: 1;
+  box-sizing: border-box;
+  transition: color 0.15s ease;
+}
+
+.nav-cmd-res li kbd {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(13, 21, 32, 0.12);
+  background: rgba(13, 21, 32, 0.05);
+  color: #475569;
+}
+
+.nav-cmd-res li.cur {
+  color: var(--primary-color);
+}
+
+.nav-cmd-row-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-cmd-row-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(184, 150, 90, 0.10);
+  border: 1px solid rgba(184, 150, 90, 0.25);
+  color: var(--secondary-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-cmd-row-icon svg {
+  width: 13.5px;
+  height: 13.5px;
+  stroke-width: 1.6;
+}
+
+.nav-cmd-res li.cur .nav-cmd-row-icon {
+  background: rgba(184, 150, 90, 0.16);
+  border-color: rgba(184, 150, 90, 0.45);
+  color: #9a6f14;
+}
+
+.nav-cmd-row-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9a6f14;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+/* Luxury Semantic Badge Pills (Editorial Ivory Paper Edition) */
+.nav-cmd-res li kbd[data-badge="VIP"],
+.nav-cmd-res li kbd[data-badge="Thượng Hạng"] {
+  background: rgba(184, 150, 90, 0.12);
+  color: #8a6210;
+  border-color: rgba(184, 150, 90, 0.35);
+}
+
+.nav-cmd-res li kbd[data-badge="Dịch Vụ"],
+.nav-cmd-res li kbd[data-badge="Tiện Ích"] {
+  background: rgba(184, 150, 90, 0.08);
+  color: #9a6f14;
+  border-color: rgba(184, 150, 90, 0.26);
+}
+
+.nav-cmd-res li kbd[data-badge="Tra Cứu"],
+.nav-cmd-res li kbd[data-badge="Hỗ Trợ"],
+.nav-cmd-res li kbd[data-badge="Thông Tin"] {
+  background: rgba(13, 21, 32, 0.04);
+  color: #475569;
+  border-color: rgba(13, 21, 32, 0.12);
+}
+
+.nav-cmd-res li kbd[data-badge="Phòng"],
+.nav-cmd-res li kbd[data-badge="Hạng Phòng"],
+.nav-cmd-res li kbd[data-badge="Trang"] {
+  background: rgba(13, 21, 32, 0.05);
+  color: var(--primary-color);
+  border-color: rgba(13, 21, 32, 0.14);
+}
+
+.nav-cmd-res li kbd[data-badge="Enter"] {
+  background: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+/* Gliding Spring Active Highlight */
+.nav-cmd-hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(184, 150, 90, 0.12);
+  border: 1px solid rgba(184, 150, 90, 0.35);
+  box-shadow: none;
+  will-change: transform, opacity;
+  pointer-events: none;
+  z-index: 0;
+  box-sizing: border-box;
+}
+
+/* Mobile Fallback Modal (cho nút Tìm Kiếm Nhanh trong Mobile Drawer) */
+.db-cmd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 21, 32, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.db-cmd-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.db-cmd-dialog {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(184, 150, 90, 0.32);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 60px -12px rgba(13, 21, 32, 0.35);
+  overflow: hidden;
+  transform: translateY(-14px) scale(0.96);
+  transition: transform 0.36s var(--db-ease-spring);
+}
+
+.db-cmd-overlay.is-open .db-cmd-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.db-cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.db-cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--dark-color);
+  outline: none;
+  min-width: 0;
+}
+
+.db-cmd-esc {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-color);
+  background: var(--border-light);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.db-cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.db-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--dark-color);
+  transition: background-color 0.18s ease, transform 0.25s var(--db-ease-spring);
+}
+
+.db-cmd-item:hover,
+.db-cmd-item.is-selected {
+  background: var(--secondary-light);
+  transform: translateX(3px);
+}
+
+.db-cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.db-cmd-item-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.db-cmd-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.db-cmd-item-sub {
+  font-size: 12px;
+  color: var(--gray-color);
+}
+
+.db-cmd-item-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--secondary-hover);
+  background: rgba(184, 150, 90, 0.1);
+  border: 1px solid rgba(184, 150, 90, 0.25);
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.db-cmd-empty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--gray-color);
+}
+
+@media (max-width: 1120px) {
+  .db-cmd-trigger kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .db-cmd-trigger:not(.db-cmd-trigger-mobile) {
+    display: none;
+  }
+  .db-cmd-overlay {
+    padding-top: 64px;
+  }
+}
+
+/* ==========================================================================
+   11. Cross-Document View Transitions API
+   ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes dbVtOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dbVtIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: dbVtOut 0.2s var(--db-ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: dbVtIn 0.24s var(--db-ease-out) both;
+}
+
+/* ==========================================================================
+   12. Blur-Up Image Reveal & Skeleton Shimmer
+   ========================================================================== */
+.db-img-loading {
+  filter: blur(8px);
+  opacity: 0.28;
+  transform: scale(1.03);
+  will-change: filter, opacity, transform;
+}
+
+.db-img-loaded {
+  filter: blur(0);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    filter 0.42s var(--db-ease-out),
+    opacity 0.42s ease,
+    transform 0.42s var(--db-ease-out);
+}
+
+.db-skeleton-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.db-skeleton-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: dbSkeletonShimmer 1.35s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes dbSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   13. Underline Sweep on Footer & Breadcrumb Links
+   ========================================================================== */
+.site-footer .footer-col a,
+.breadcrumb-nav a {
+  position: relative;
+  display: inline-block;
+}
+
+.site-footer .footer-col a::after,
+.breadcrumb-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--secondary-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--db-ease-out);
+  pointer-events: none;
+}
+
+.site-footer .footer-col a:hover::after,
+.site-footer .footer-col a:focus-visible::after,
+.breadcrumb-nav a:hover::after,
+.breadcrumb-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   14. Section Title Reveal (.db-title-reveal) - Always visible immediately
+   ========================================================================== */
+.db-title-reveal,
+.db-title-reveal.is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+/* ==========================================================================
+   15. Booking Success Self-Drawing Checkmark & Light Confetti
+   ========================================================================== */
+.db-success-svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.db-success-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: dbCheckDraw 0.55s var(--db-ease-out) 0.1s forwards;
+}
+
+@keyframes dbCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.db-confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2600;
+}
+
+.db-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: dbConfettiFall var(--db-dur, 1.9s) cubic-bezier(0.2, 0.7, 0.35, 1) var(--db-delay, 0s) forwards;
+}
+
+@keyframes dbConfettiFall {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--db-drift, 40px), 78vh, 0) rotate(var(--db-rot, 360deg));
+  }
+}
+
+/* ==========================================================================
+   16. Accessibility: Reduced Motion Override
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .db-scroll-progress,
+  .db-nav-indicator,
+  .db-radar-dot::after,
+  .badge-success.db-radar-live::before,
+  .btn-gold::before,
+  .db-skeleton-wrap::after,
+  .db-confetti-layer,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .db-confetti-layer {
+    display: none !important;
+  }
+
+  .hero-content h1,
+  .hero-content p,
+  .hero-content.db-hero-ready > div,
+  .db-price-pop,
+  .db-title-reveal,
+  .db-img-loading,
+  .db-img-loaded {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .db-success-svg path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .btn,
+  .filter-sidebar .filter-item,
+  .db-cmd-dialog,
+  .db-cmd-item,
+  .db-qv-dialog,
+  .site-footer .footer-col a::after,
+  .breadcrumb-nav a::after {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   13. Room Quick View Popup (.db-qv-overlay)
+   ========================================================================== */
+.room-card,
+.home-room-card {
+  cursor: pointer;
+}
+
+.room-card-meta,
+.home-room-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.room-card-meta span,
+.home-room-features span {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.room-card-cta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary-hover, #ad8319);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.room-card:hover .room-card-cta,
+.home-room-card:hover .room-card-cta {
+  color: var(--primary-color, var(--primary-color));
+  transform: translateX(3px);
+}
+
+.db-qv-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(13, 21, 32, 0.08);
+}
+
+.db-qv-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.db-qv-date-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.db-qv-date-field input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 21, 32, 0.14);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color, var(--primary-color));
+  outline: none;
+}
+
+.db-qv-date-field input:focus {
+  border-color: var(--secondary-color, var(--secondary-color));
+}
+
+.db-qv-estimate {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #047857;
+}
+
+.room-card-img-wrap,
+.home-room-img-wrap {
+  position: relative;
+}
+
+.db-qv-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  border: 1px solid rgba(184, 150, 90, 0.42);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.24s ease, transform 0.28s var(--db-ease-spring);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.db-qv-hint svg {
+  width: 13px;
+  height: 13px;
+  color: #e5be53;
+}
+
+.room-card:hover .db-qv-hint,
+.home-room-card:hover .db-qv-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.db-qv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 21, 32, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 10060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+
+.db-qv-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.db-qv-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 150, 90, 0.3);
+  box-shadow: 0 32px 72px -16px rgba(13, 21, 32, 0.42);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  transform: translateY(14px) scale(0.96);
+  transition: transform 0.38s var(--db-ease-spring);
+}
+
+.db-qv-overlay.is-open .db-qv-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.db-qv-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(13, 21, 32, 0.12);
+  color: var(--primary-color, var(--primary-color));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(13, 21, 32, 0.12);
+  transition: transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.db-qv-close:hover {
+  background: var(--primary-color);
+  color: #e5be53;
+  border-color: var(--primary-color);
+  transform: rotate(90deg);
+}
+
+.db-qv-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.db-qv-media {
+  position: relative;
+  min-height: 360px;
+  background: var(--primary-color);
+  overflow: hidden;
+}
+
+.db-qv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.db-qv-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.86);
+  backdrop-filter: blur(8px);
+  color: #f5d376;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.db-qv-content {
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-qv-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 34px;
+}
+
+.db-qv-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.db-qv-avail.is-full {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.db-qv-title {
+  font-family: var(--font-serif, 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--primary-color, var(--primary-color));
+  margin: 0;
+}
+
+.db-qv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.db-qv-meta span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid rgba(13, 21, 32, 0.08);
+  padding: 5px 11px;
+  border-radius: 8px;
+}
+
+.db-qv-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+.db-qv-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.db-qv-amenity-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #855b0b;
+  background: #fef7e7;
+  border: 1px solid rgba(184, 150, 90, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.db-qv-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(13, 21, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-qv-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.db-qv-price-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.db-qv-price {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--primary-color, var(--primary-color));
+  white-space: nowrap;
+}
+
+.db-qv-price small,
+.db-qv-price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.db-qv-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-qv-actions .btn {
+  flex: 1;
+  min-width: 150px;
+  height: 44px;
+  padding: 0 18px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 768px) {
+  .db-qv-overlay {
+    padding: 12px;
+  }
+  .db-qv-dialog {
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 24px);
+    border-radius: 16px;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .db-qv-media {
+    min-height: 200px;
+    height: 210px;
+  }
+  .db-qv-content {
+    padding: 18px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .db-qv-title {
+    font-size: 24px;
+  }
+  .db-qv-dates {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .db-qv-price-row {
+    flex-wrap: wrap;
+  }
+  .db-qv-actions .btn {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .db-qv-dates {
+    grid-template-columns: 1fr;
+  }
+  .db-qv-content {
+    padding: 16px;
+  }
+}
+
+
+/* ==========================================================================
+   13. GUEST MOTION SUITE (Magnetic, Tab Pill, Stepper, Lens, Dots, Steps, Segmented, Strength)
+   ========================================================================== */
+
+/* Magnetic Hero CTA */
+.db-magnetic-btn {
+  will-change: transform;
+}
+
+/* Rooms Quick Tab Pill */
+.db-room-tabs-wrap {
+  margin: 14px 0 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.db-room-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f7f4ef;
+  border: 1px solid rgba(13, 21, 32, 0.1);
+}
+
+.db-room-tab-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 8px;
+  background: #0d1520;
+  box-shadow: 0 3px 10px rgba(13, 21, 32, 0.18);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.db-room-tab-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c6674;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.db-room-tab-btn:hover {
+  color: #0d1520;
+}
+
+.db-room-tab-btn.is-active {
+  color: #f7f4ef;
+}
+
+/* Number Stepper (index.php) */
+.db-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 6px;
+  border: 1.5px solid rgba(13, 21, 32, 0.12);
+  border-radius: var(--radius);
+  background: #ffffff;
+  gap: 6px;
+}
+
+.db-stepper-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(184, 150, 90, 0.35);
+  background: #f7f4ef;
+  color: #0d1520;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.db-stepper-btn:hover:not(:disabled) {
+  background: #b8965a;
+  color: #ffffff;
+  border-color: #b8965a;
+}
+
+.db-stepper-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.db-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.db-stepper-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0d1520;
+  white-space: nowrap;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Glass Lens & Pagination Dots (room-detail.php) */
+.gallery-main-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.db-glass-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  border: 2px solid rgba(184, 150, 90, 0.85);
+  box-shadow: 0 14px 34px rgba(13, 21, 32, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.db-gallery-dots {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px auto 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.06);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.db-gallery-dot {
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(13, 21, 32, 0.25);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.db-gallery-dot.is-active {
+  background: transparent;
+}
+
+.db-gallery-dot-pill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: 8px;
+  width: 22px;
+  border-radius: 999px;
+  background: #b8965a;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, width;
+}
+
+/* Booking Step Progress (DesignBookmark Step Progress — booking.php, booking-success.php, check-booking.php) */
+.booking-steps.has-db-steps-ui {
+  flex: 1 1 340px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.booking-steps.has-db-steps-ui .booking-step-pill {
+  display: none;
+}
+
+.db-steps-widget {
+  width: min(420px, 100%);
+  min-width: 280px;
+  padding: 6px 0 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 480px) {
+  .booking-steps.has-db-steps-ui {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .db-steps-widget {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.db-steps-widget--compact {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto 22px;
+  padding: 14px 18px 16px;
+  border-radius: 16px;
+  background: #fdfcf9;
+  border: 1px solid rgba(184, 150, 90, 0.24);
+}
+
+.db-sp-track {
+  position: relative;
+  height: 32px;
+  margin: 0 22px;
+}
+
+.db-sp-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.12);
+}
+
+.db-sp-bar {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  height: 4px;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+  will-change: width;
+}
+
+.db-sp-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.db-sp-dot {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background: #f1ede4;
+  border: 1.5px solid rgba(13, 21, 32, 0.12);
+  color: #64748b;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  will-change: transform, background-color;
+}
+
+.db-sp-dot b {
+  position: absolute;
+  font-weight: inherit;
+  line-height: 1;
+}
+
+.db-sp-dot svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-sp-names {
+  position: relative;
+  height: 20px;
+  margin: 8px 22px 0;
+}
+
+.db-sp-names span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+  transition: color 0.28s ease;
+}
+
+.db-sp-names span.on {
+  color: #0d1520;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .db-sp-track,
+  .db-sp-names {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .db-sp-names span {
+    font-size: 10.5px;
+  }
+}
+
+/* Check-Booking Segmented Control + Parallax Ticket + Copy */
+.lookup-type-selector.has-db-seg {
+  position: relative;
+}
+
+.lookup-type-selector.has-db-seg .lookup-type-option {
+  position: relative;
+  z-index: 1;
+}
+
+.lookup-type-selector.has-db-seg .lookup-type-option:has(input:checked) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f7f4ef !important;
+}
+
+.db-seg-pill-guest {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 9px;
+  background: #0d1520;
+  box-shadow: 0 3px 10px rgba(13, 21, 32, 0.2);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.db-parallax-ticket {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.db-copy-btn-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  background: rgba(184, 150, 90, 0.14);
+  color: #f7f4ef;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.db-copy-btn-inline:hover {
+  background: rgba(184, 150, 90, 0.28);
+}
+
+.db-copy-btn-inline.is-copied {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.db-copy-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1.5px solid rgba(184, 150, 90, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.db-copy-btn-pill:hover {
+  transform: translateY(-1px);
+  border-color: #b8965a;
+}
+
+.db-copy-btn-pill.is-copied {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #047857 !important;
+}
+
+/* Auth Tab Pill & Password Strength (admin/login.php) */
+.auth-tabs.has-db-pill {
+  position: relative;
+}
+
+.auth-tabs.has-db-pill .auth-tab-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-tabs.has-db-pill .auth-tab-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.db-auth-tab-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(13, 21, 32, 0.1);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.db-pw-strength {
+  margin-top: 8px;
+}
+
+.db-pw-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.db-pw-bar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.1);
+  overflow: hidden;
+}
+
+.db-pw-bar > b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  will-change: width;
+}
+
+.db-pw-label {
+  display: inline-block;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   19. Spring Morphing Select Dropdown (All Frontend <select>)
+   ========================================================================== */
+.db-native-select-hidden {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.db-select-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  min-width: 150px;
+}
+
+.filter-sort-wrap .db-select-wrap {
+  width: auto;
+  min-width: 185px;
+}
+
+.db-select-wrap.is-open {
+  z-index: 1600;
+}
+
+.db-select-trig {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(13, 21, 32, 0.14);
+  background: #ffffff;
+  color: #0d1520;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-sort-wrap .db-select-trig {
+  min-height: 38px;
+  padding: 6px 12px 6px 14px;
+  border-radius: 999px;
+  background: #fdfcf9;
+  border-color: rgba(184, 150, 90, 0.35);
+  font-size: 13px;
+}
+
+.db-select-trig:hover {
+  border-color: rgba(184, 150, 90, 0.72);
+  background: #ffffff;
+}
+
+.db-select-wrap.is-open .db-select-trig {
+  border-color: #b8965a;
+  box-shadow: 0 0 0 3px rgba(184, 150, 90, 0.18);
+  background: #ffffff;
+}
+
+.db-select-trig-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-dd-val {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+}
+
+.db-dd-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  will-change: transform, opacity;
+}
+
+.db-dd-slot b {
+  font-size: inherit;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-dd-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, #94a3b8);
+}
+
+.db-select-chev {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #8c6b32;
+  will-change: transform;
+}
+
+.db-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  height: 0;
+  max-height: 268px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(184, 150, 90, 0.32);
+  box-shadow: 0 18px 42px -12px rgba(13, 21, 32, 0.24), 0 4px 12px rgba(13, 21, 32, 0.08);
+  transform-origin: 50% 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1700;
+  will-change: transform, height, opacity;
+}
+
+.db-select-wrap.is-up .db-select-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: 50% 100%;
+}
+
+.db-select-wrap.is-open .db-select-menu {
+  pointer-events: auto;
+}
+
+.db-select-hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  border-radius: 10px;
+  background: rgba(184, 150, 90, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  will-change: transform, height, opacity;
+}
+
+.db-select-opt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.db-select-opt b {
+  flex: 1;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-select-opt.is-selected b {
+  color: #0d1520;
+  font-weight: 700;
+}
+
+.db-dd-tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #b8965a;
+}
+
+.db-dd-tick path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+
+/* ==========================================================================
+   20. Price Segmented Sliding Pill & Amenity Spring Toggle Chips (rooms.php)
+   ========================================================================== */
+.filter-pill-list.db-price-segmented {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  background: #f5f2eb;
+  border: 1px solid rgba(184, 150, 90, 0.24);
+}
+
+@media (max-width: 640px) {
+  .filter-pill-list.db-price-segmented {
+    flex-wrap: wrap;
+  }
+}
+
+.db-price-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  border-radius: 9px;
+  background: #0d1520;
+  box-shadow: 0 4px 12px rgba(13, 21, 32, 0.18);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.filter-pill-list.db-price-segmented .filter-pill-item {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-pill-list.db-price-segmented .filter-pill-item span {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 6px 13px;
+  border-radius: 9px;
+  transition: color 0.2s ease;
+}
+
+.filter-pill-list.db-price-segmented .filter-pill-item:hover span {
+  border-color: transparent;
+  color: #0d1520;
+}
+
+.filter-pill-list.db-price-segmented .filter-pill-item input:checked + span {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #f7f4ef;
+}
+
+/* Tactile Spring Amenity Chips */
+.filter-pill-list.db-amenity-chips .filter-pill-item {
+  will-change: transform;
+}
+
+.filter-pill-list.db-amenity-chips .filter-pill-item span {
+  gap: 0;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, gap 0.22s ease;
+}
+
+.db-chip-check {
+  width: 0;
+  height: 13px;
+  opacity: 0;
+  overflow: hidden;
+  transform: scale(0.4);
+  flex-shrink: 0;
+  transition: width 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.filter-pill-list.db-amenity-chips .filter-pill-item input:checked + span {
+  gap: 6px;
+}
+
+.filter-pill-list.db-amenity-chips .filter-pill-item input:checked + span .db-chip-check {
+  width: 13px;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   21. Payment Method Spring Card (booking.php)
+   ========================================================================== */
+.payment-option-label.db-pay-animated {
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.payment-option-label.db-pay-animated.is-selected {
+  border-color: #b8965a;
+  background: #fdfaf2;
+  box-shadow: 0 8px 20px -8px rgba(184, 150, 90, 0.32);
+}
+
+/* ==========================================================================
+   22. Quick-Booking Overflow Fix, Tactile Buttons, Filter Stagger & Reveal
+   ========================================================================== */
+.quick-booking-card:has(.db-select-wrap.is-open) {
+  overflow: visible;
+}
+
+.quick-booking-card .quick-booking-header {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.btn-gold:not(.hero-cta-group .btn),
+.btn-primary,
+.btn-outline,
+.btn-user-auth {
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.btn-gold:not(.hero-cta-group .btn):active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-outline:active:not(:disabled),
+.btn-user-auth:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+@keyframes dbCardStaggerIn {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.room-card.db-card-stagger {
+  animation: dbCardStaggerIn 0.36s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+@keyframes dbSoftRiseIn {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.db-soft-rise-in {
+  animation: dbSoftRiseIn 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   23. Date Range (Snap + Fade) — DesignBookmark Motion x Grand Hotel
+   ========================================================================== */
+.db-dr-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(13, 21, 32, 0.14);
+  background: #ffffff;
+  color: #0d1520;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.db-dr-trigger:hover {
+  border-color: rgba(184, 150, 90, 0.72);
+}
+
+.db-dr-trigger.is-active {
+  border-color: #b8965a;
+  box-shadow: 0 0 0 3px rgba(184, 150, 90, 0.18);
+}
+
+.db-dr-trigger-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-dr-trigger-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #9e7b40;
+}
+
+.db-dr-popover {
+  position: fixed;
+  z-index: 9500;
+  width: min(332px, calc(100vw - 24px));
+  padding: 16px 14px 14px;
+  border-radius: 22px;
+  background: #fdfcf9;
+  border: 1px solid rgba(184, 150, 90, 0.34);
+  box-shadow: 0 24px 56px -14px rgba(13, 21, 32, 0.28), 0 6px 16px rgba(13, 21, 32, 0.08);
+  color: #0d1520;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -6px, 0) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1);
+  --db-dr-fade: 0.19s;
+}
+
+.db-dr-popover.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.db-dr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 6px;
+  height: 32px;
+}
+
+.db-dr-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0d1520;
+}
+
+.db-dr-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.db-dr-arrow {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(13, 21, 32, 0.05);
+  color: #0d1520;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.2s;
+}
+
+.db-dr-arrow:hover:not(:disabled) {
+  background: rgba(184, 150, 90, 0.2);
+}
+
+.db-dr-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.db-dr-arrow svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-dr-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 12px;
+  height: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+}
+
+.db-dr-view {
+  position: relative;
+  margin-top: 4px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: height;
+}
+
+.db-dr-month {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.db-dr-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.db-dr-band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 36px;
+  background: rgba(184, 150, 90, 0.22);
+  opacity: 0;
+  will-change: transform, width, opacity;
+}
+
+.db-dr-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: #0d1520;
+  color: #f7f4ef;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  visibility: hidden;
+  will-change: transform, clip-path;
+}
+
+.db-dr-dot.today::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #e2c58e;
+}
+
+.db-dr-day {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+  transition: color var(--db-dr-fade, 0.19s) cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+.db-dr-day.in {
+  color: #0d1520;
+  font-weight: 700;
+  transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.db-dr-day.past {
+  color: #94a3b8;
+  opacity: 0.45;
+  cursor: default;
+}
+
+.db-dr-day.today::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #b8965a;
+}
+
+.db-dr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 0 4px 0 6px;
+  height: 32px;
+}
+
+.db-dr-sum {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.db-dr-chip {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(21, 128, 61, 0.12);
+  color: #15803d;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.db-dr-roll {
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.db-dr-roll span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+/* ==========================================================================
+   24. Plan Switch (DesignBookmark Motion) — Services & Admin Dashboard
+   ========================================================================== */
+.db-package-showcase {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  margin: 46px 0 18px;
+  padding: 34px 36px;
+  border-radius: var(--radius-lg, 18px);
+  background: linear-gradient(135deg, #fdfcf9 0%, #f5efe2 100%);
+  border: 1px solid rgba(184, 150, 90, 0.28);
+  box-shadow: 0 18px 44px -18px rgba(13, 21, 32, 0.12);
+}
+
+@media (max-width: 900px) {
+  .db-package-showcase {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+}
+
+.db-package-copy h2 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 28px;
+  color: #0d1520;
+  margin: 8px 0 12px;
+  line-height: 1.25;
+}
+
+.db-package-copy p {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.db-plan-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(184, 150, 90, 0.3);
+  box-shadow: 0 20px 44px -16px rgba(13, 21, 32, 0.16);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.db-plan-seg {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f3efe6;
+}
+
+.db-plan-seg button {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  transition: color 0.16s ease;
+}
+
+.db-plan-seg button.is-pill-covered {
+  color: #f7f4ef;
+}
+
+.db-plan-hl {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  height: 36px;
+  border-radius: 999px;
+  background: #0d1520;
+  box-shadow: 0 4px 12px rgba(13, 21, 32, 0.18);
+  will-change: transform, width;
+}
+
+.db-plan-body {
+  padding: 14px 12px 4px;
+}
+
+.db-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0d1520;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .db-plan-head {
+    font-size: 14.5px;
+  }
+  .db-plan-save {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}
+
+.db-plan-save {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(21, 128, 61, 0.12);
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  transform-origin: 100% 50%;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.db-plan-price {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  color: #0d1520;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.db-plan-num {
+  display: inline-flex;
+  font-size: 40px;
+  line-height: 46px;
+  height: 46px;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-plan-per {
+  align-self: flex-end;
+  margin: 0 0 7px 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #64748b;
+}
+
+.db-plan-rc {
+  display: inline-block;
+  height: 46px;
+  overflow: hidden;
+  width: 0.6em;
+  will-change: width, opacity;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+.db-plan-rs {
+  display: block;
+  will-change: transform;
+}
+
+.db-plan-rs i {
+  display: block;
+  height: 46px;
+  line-height: 46px;
+  font-style: normal;
+  text-align: center;
+}
+
+.db-plan-roll-line {
+  position: relative;
+  height: 20px;
+  overflow: hidden;
+}
+
+.db-plan-roll-line span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 20px;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.db-plan-bill {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.db-plan-feats {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0 12px;
+}
+
+.db-plan-feats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: #334155;
+  overflow: hidden;
+}
+
+.db-plan-feats li.is-extra {
+  min-height: 0;
+  will-change: height, opacity;
+}
+
+.db-plan-ck {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(184, 150, 90, 0.16);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #9e7b40;
+}
+
+.db-plan-ck.is-green {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.db-plan-ck svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-plan-feats li.is-extra .db-plan-ck {
+  will-change: transform;
+}
+
+.db-plan-cta {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+  background: #0d1520;
+  color: #f7f4ef;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  will-change: width, transform;
+}
+
+.db-plan-cta:hover {
+  background: #182538;
+}
+
+.db-plan-cta.is-done {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.db-plan-cta-in {
+  position: absolute;
+  inset: 0;
+}
+
+.db-plan-cta-in > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.db-plan-spin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 25%, currentColor);
+  -webkit-mask: radial-gradient(circle, transparent 7px, #000 7.5px);
+  mask: radial-gradient(circle, transparent 7px, #000 7.5px);
+}
+
+.db-plan-cta svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Admin Dashboard Plan Switch Card layout */
+.db-admin-switch-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+
+.db-admin-switch-row > * {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .db-admin-switch-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.db-admin-switch-row .db-plan-card {
+  max-width: none;
+}
+
+/* ==========================================================================
+   25. Letter Limit (DesignBookmark Motion) — Textareas
+   ========================================================================== */
+.db-ll-card {
+  position: relative;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(13, 21, 32, 0.14);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.db-ll-card:focus-within {
+  border-color: #b8965a;
+  box-shadow: 0 0 0 3px rgba(184, 150, 90, 0.16);
+}
+
+.db-ll-card.is-near {
+  border-color: rgba(217, 119, 6, 0.65);
+}
+
+.db-ll-card.is-full {
+  border-color: rgba(220, 38, 38, 0.72);
+}
+
+.db-ll-area {
+  position: relative;
+}
+
+.db-ll-area textarea,
+.db-ll-mirror {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: #0d1520;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  resize: vertical;
+}
+
+.db-ll-mirror {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  resize: none;
+}
+
+.db-ll-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(13, 21, 32, 0.06);
+}
+
+.db-ll-meter {
+  width: 22px;
+  height: 22px;
+  transform: rotate(-90deg);
+  will-change: transform;
+  flex-shrink: 0;
+}
+
+.db-ll-meter circle {
+  fill: none;
+  stroke-width: 2.6;
+}
+
+.db-ll-track {
+  stroke: rgba(13, 21, 32, 0.12);
+}
+
+.db-ll-fill {
+  stroke: #0d1520;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  transition: stroke 0.2s ease;
+}
+
+.db-ll-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+  transition: color 0.2s ease;
+}
+
+.db-ll-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.db-ll-card.is-near .db-ll-fill {
+  stroke: #d97706;
+}
+
+.db-ll-card.is-near .db-ll-count {
+  color: #d97706;
+}
+
+.db-ll-card.is-full .db-ll-fill {
+  stroke: #dc2626;
+}
+
+.db-ll-card.is-full .db-ll-count {
+  color: #dc2626;
+}
+
+.db-ll-pile {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.db-ll-pile span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 22px;
+  margin: -11px 0 0 -9px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #dc2626;
+  will-change: transform, opacity;
+  transition: color 0.5s ease;
+}
+
+.db-ll-pile span.is-down {
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   26. File Drop (DesignBookmark Motion) — #roomFileDropZone
+   ========================================================================== */
+.admin-file-drop.db-fd-zone {
+  position: relative;
+  border-style: solid;
+  border-color: rgba(184, 150, 90, 0.34);
+  background: #fdfcf9;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.admin-file-drop.db-fd-zone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(184, 150, 90, 0.08);
+  opacity: var(--db-fd-h, 0);
+  pointer-events: none;
+}
+
+.db-fd-stage {
+  position: relative;
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.db-fd-core {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: rgba(13, 21, 32, 0.06);
+  will-change: transform;
+}
+
+.db-fd-g {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #16a34a;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.db-fd-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  opacity: 0;
+}
+
+.db-fd-trk {
+  stroke: rgba(13, 21, 32, 0.12);
+}
+
+.db-fd-arc {
+  stroke: #0d1520;
+}
+
+.db-fd-ic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #0d1520;
+  will-change: transform, opacity;
+}
+
+.db-fd-ic svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.db-fd-pct {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+.db-fd-ok {
+  color: #ffffff;
+  opacity: 0;
+}
+
+.db-fd-ok svg {
+  width: 28px;
+  height: 28px;
+}
+
+.db-fd-ok path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.db-fd-line {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.db-fd-line span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  will-change: transform, opacity;
+}
+
+.db-fd-line.is-t {
+  margin-top: 14px;
+  height: 22px;
+}
+
+.db-fd-line.is-t span {
+  line-height: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0d1520;
+}
+
+.db-fd-line.is-s {
+  margin-top: 4px;
+  height: 19px;
+}
+
+.db-fd-line.is-s span {
+  line-height: 19px;
+  font-size: 12.5px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-fd-gallery {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(184, 150, 90, 0.35);
+}
+
+.db-fd-thumb-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(13, 21, 32, 0.12);
+  background: #ffffff;
+  aspect-ratio: 16 / 11;
+  box-shadow: 0 4px 12px rgba(13, 21, 32, 0.06);
+}
+
+.db-fd-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.db-fd-main-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.85);
+  color: #f7f4ef;
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.db-fd-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(13, 21, 32, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.94);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.db-fd-remove svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+  pointer-events: none;
+}
+
+.db-fd-remove:hover {
+  background: rgba(220, 38, 38, 0.92);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.db-fd-remove:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   27. Pull to Refresh (DesignBookmark Motion) — Mobile & Touch Devices
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse), (max-width: 991px) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+.db-ptr-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 132px;
+  z-index: 9800;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.db-ptr-wrap.is-active {
+  opacity: 1;
+}
+
+.db-ptr-goo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  filter: url(#db-ptr-goo);
+  pointer-events: none;
+}
+
+.db-ptr-handle {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 44px;
+  height: 6px;
+  margin-left: -22px;
+  border-radius: 999px;
+  background: #0d1520;
+}
+
+.db-ptr-drop {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: #0d1520;
+  will-change: transform, opacity;
+}
+
+.db-ptr-spin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #0d1520;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  box-shadow: 0 10px 24px -6px rgba(13, 21, 32, 0.35);
+  color: #e4c787;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.db-ptr-spin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: dbPtrSpin 0.78s linear infinite;
+}
+
+@keyframes dbPtrSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.db-ptr-pill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, 0);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 150, 90, 0.35);
+  color: #f7f4ef;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow: 0 8px 20px -6px rgba(13, 21, 32, 0.3);
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   28. Loading > Success (DesignBookmark Motion) — .db-loading-btn
+   ========================================================================== */
+.db-loading-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+  will-change: width, transform;
+}
+
+.db-loading-btn.is-loading,
+.db-loading-btn.is-done {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.db-loading-btn.is-loading {
+  pointer-events: none;
+}
+
+.db-loading-btn.is-done {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+  pointer-events: none;
+}
+
+.db-ls-txt,
+.db-ls-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.db-ls-done {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  color: #ffffff;
+}
+
+.db-ls-done svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-ls-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(0, 0, 0, 0) 0 10%, currentColor 85%, rgba(0, 0, 0, 0) 85%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 68%, #000 72%);
+  mask: radial-gradient(circle closest-side, transparent 68%, #000 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   29. Dynamic Menu (DesignBookmark Motion) — Mobile Nav, Admin & Concierge
+   ========================================================================== */
+.db-dyn-anchor {
+  position: relative;
+  width: 118px;
+  height: 42px;
+  flex-shrink: 0;
+  z-index: 2200;
+}
+
+.db-dyn-anchor--header,
+.db-dyn-anchor--admin {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .db-dyn-anchor--header {
+    display: block;
+  }
+  body.db-has-dyn-nav .mobile-menu-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .db-dyn-anchor--admin {
+    display: block;
+  }
+  body.db-has-dyn-admin .admin-mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+.db-dyn-anchor--concierge {
+  position: fixed;
+  left: 24px;
+  right: auto;
+  bottom: 24px;
+  width: 118px;
+  height: 42px;
+  z-index: 2100;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.db-dyn-anchor--concierge.is-hero-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.db-dyn-menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 118px;
+  height: 42px;
+  border-radius: 21px;
+  background: #ffffff;
+  color: #0d1520;
+  border: 1px solid rgba(184, 150, 90, 0.34);
+  box-shadow: 0 14px 34px -10px rgba(13, 21, 32, 0.22);
+  overflow: hidden;
+  will-change: width, height, border-radius;
+}
+
+.db-dyn-anchor--admin .db-dyn-menu {
+  right: auto;
+  left: 0;
+}
+
+.db-dyn-anchor--concierge .db-dyn-menu {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  background: #0d1520;
+  color: #f7f4ef;
+  border-color: rgba(184, 150, 90, 0.45);
+  box-shadow: 0 18px 40px -10px rgba(13, 21, 32, 0.42);
+}
+
+body.page-index .site-header:not(.scrolled) .db-dyn-anchor--header .db-dyn-menu:not(.is-open) {
+  background: rgba(13, 21, 32, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f7f4ef;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.db-dyn-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 15px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.db-dyn-anchor--concierge .db-dyn-head {
+  top: auto;
+  bottom: 0;
+}
+
+.db-dyn-brand {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.db-dyn-tog {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.db-dyn-tog i {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  top: 9px;
+  will-change: transform;
+}
+
+.db-dyn-tog i:first-child {
+  transform: translateY(-3.5px);
+}
+
+.db-dyn-tog i:last-child {
+  transform: translateY(3.5px);
+}
+
+.db-dyn-links {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  list-style: none;
+  padding: 4px 8px 10px;
+  margin: 0;
+}
+
+.db-dyn-anchor--concierge .db-dyn-links {
+  top: auto;
+  bottom: 44px;
+  padding: 10px 8px 4px;
+}
+
+.db-dyn-links li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  height: 42px;
+  border-radius: 12px;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: background-color 0.15s ease;
+}
+
+.db-dyn-links li:hover,
+.db-dyn-links li.is-active {
+  background: rgba(184, 150, 90, 0.14);
+}
+
+.db-dyn-anchor--concierge .db-dyn-links li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.db-dyn-links a,
+.db-dyn-links button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.db-dyn-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8c6b32;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(184, 150, 90, 0.16);
+  white-space: nowrap;
+}
+
+.db-dyn-anchor--concierge .db-dyn-badge {
+  color: #e4c787;
+  background: rgba(184, 150, 90, 0.2);
+}
+
+@media (max-width: 640px) {
+  .db-dyn-anchor--concierge {
+    left: auto;
+    right: 12px;
+    bottom: 80px;
+  }
+  .db-dyn-anchor--concierge .db-dyn-menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* ==========================================================================
+   30. Springy Input 2-Step Login & Inline Validation (admin/login.php)
+   ========================================================================== */
+.db-si-wrap {
+  margin-bottom: 14px;
+}
+
+.db-si-field {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.db-si-field.is-focus {
+  background: #ffffff;
+  border-color: #b8965a;
+  box-shadow: 0 0 0 3px rgba(184, 150, 90, 0.16);
+}
+
+.db-si-field.is-err {
+  background: #fffafa;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.db-si-label {
+  position: absolute;
+  left: 20px;
+  top: 19px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  transform-origin: left top;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.db-si-box {
+  position: absolute;
+  left: 20px;
+  right: 58px;
+  top: 25px;
+  height: 24px;
+}
+
+.db-si-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.db-si-layer-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 24px;
+  line-height: 24px;
+  white-space: pre;
+}
+
+.db-si-ch {
+  display: inline-block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0d1520;
+  line-height: 24px;
+  font-kerning: none;
+  transform-origin: 50% 80%;
+}
+
+.db-si-ch.in {
+  animation: dbSiDrop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.db-si-ch.out {
+  position: absolute;
+  top: 0;
+  animation: dbSiOut 0.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.db-si-ch.nope {
+  color: #dc2626;
+  animation: dbSiNope 0.44s ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes dbSiDrop {
+  0% { transform: translateY(12px) rotate(-14deg) scale(0.55); opacity: 0; }
+  55% { transform: translateY(-3px) rotate(3deg) scale(1.08); opacity: 1; }
+  80% { transform: translateY(1px) rotate(-1deg) scale(0.98); }
+  100% { transform: none; }
+}
+
+@keyframes dbSiOut {
+  to { transform: translateY(-16px) rotate(18deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes dbSiNope {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-4px) rotate(-7deg); }
+  40% { transform: translateX(4px) rotate(5deg); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1px); }
+}
+
+.db-si-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 24px;
+  font-kerning: none;
+  letter-spacing: 0;
+  color: transparent !important;
+  caret-color: transparent !important;
+}
+
+.db-si-input::selection {
+  background: rgba(184, 150, 90, 0.22);
+  color: transparent;
+}
+
+.db-si-caret {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: #0d1520;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+.db-si-caret.blink {
+  animation: dbSiBlink 1s steps(1) infinite;
+}
+
+@keyframes dbSiBlink {
+  50% { opacity: 0; }
+}
+
+.db-si-go {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: #0d1520;
+  color: #f7f4ef;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, background-color 0.2s ease;
+}
+
+.db-si-go:hover:not(.is-idle) {
+  background: #b8965a;
+}
+
+.db-si-go.is-idle {
+  transform: scale(0.84);
+  opacity: 0.35;
+}
+
+.db-si-go.is-busy {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.db-si-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+.db-si-help,
+.db-reg-err {
+  margin: 6px 6px 0;
+  min-height: 17px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #dc2626;
+  line-height: 1.4;
+}
+
+.db-reg-err:empty,
+.db-si-help:empty {
+  display: none;
+}
+
+.db-id-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: #f8f5ee;
+  border: 1px solid rgba(184, 150, 90, 0.38);
+  animation: dbStep2In 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.db-id-pill-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0d1520;
+}
+
+.db-id-pill-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-id-pill-change {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 21, 32, 0.15);
+  background: #ffffff;
+  color: #0d1520;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.db-id-pill-change:hover {
+  background: #0d1520;
+  color: #f7f4ef;
+}
+
+.db-login-step2 {
+  animation: dbStep2In 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dbStep2In {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   31. Top Navigation Loading Bar (Slow-Network Feedback)
+   ========================================================================== */
+.db-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #b8965a 0%, #f3d689 55%, #d4af37 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.db-top-loader.is-active {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   32. Gallery Elastic Swipe & Fullscreen Lightbox (room-detail.php)
+   ========================================================================== */
+.gallery-main-wrap {
+  touch-action: pan-y;
+}
+
+.gallery-main-wrap.has-lightbox {
+  cursor: zoom-in;
+}
+
+.db-gallery-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(13, 21, 32, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f7f4ef;
+  font-size: 11.5px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.db-gallery-zoom-hint svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-main-wrap:hover .db-gallery-zoom-hint {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.db-lb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background: rgba(8, 13, 22, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 18px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  touch-action: none;
+}
+
+.db-lb-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.db-lb-topbar {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f7f4ef;
+  z-index: 2;
+}
+
+.db-lb-counter {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-lb-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.db-lb-close:hover {
+  background: rgba(220, 38, 38, 0.85);
+  transform: scale(1.06);
+}
+
+.db-lb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-lb-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+  object-fit: contain;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.db-lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(13, 21, 32, 0.72);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.db-lb-nav:hover {
+  background: #b8965a;
+  color: #0d1520;
+}
+
+.db-lb-prev { left: 8px; }
+.db-lb-next { right: 8px; }
+
+.db-lb-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.db-lb-thumb {
+  width: 58px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  opacity: 0.48;
+  border: 2px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.db-lb-thumb.is-active {
+  opacity: 1;
+  border-color: #e4c787;
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   33. Heart Pop Save Room & Dynamic Island Compare Tray (rooms.php, index.php)
+   ========================================================================== */
+.db-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(13, 21, 32, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.db-fav-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.22, 1.5, 0.36, 1), fill 0.2s ease, stroke 0.2s ease;
+}
+
+.db-fav-btn:hover {
+  transform: scale(1.08);
+  background: rgba(13, 21, 32, 0.78);
+}
+
+.db-fav-btn.is-saved {
+  background: #ffffff;
+  border-color: rgba(184, 150, 90, 0.55);
+  color: #e11d48;
+  box-shadow: 0 6px 16px rgba(13, 21, 32, 0.22);
+}
+
+.db-fav-btn.is-saved svg {
+  fill: #e11d48;
+  stroke: #e11d48;
+  animation: dbHeartPop 0.42s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+@keyframes dbHeartPop {
+  0% { transform: scale(0.7); }
+  45% { transform: scale(1.28); }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+.db-cmp-island {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 90px) scale(0.92);
+  z-index: 2150;
+  background: #0d1520;
+  color: #f7f4ef;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  border-radius: 999px;
+  padding: 6px 8px 6px 10px;
+  box-shadow: 0 18px 42px -10px rgba(13, 21, 32, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.25s ease;
+  max-width: calc(100vw - 24px);
+}
+
+.db-cmp-island.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@media (max-width: 640px) {
+  .db-cmp-island {
+    left: 12px;
+    bottom: 12px;
+    transform: translate(0, 90px) scale(0.92);
+    max-width: calc(100vw - 84px);
+    gap: 8px;
+  }
+  .db-cmp-island.is-visible {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.room-card-price small,
+.home-room-price span {
+  white-space: nowrap;
+}
+
+.db-cmp-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.db-cmp-avatars img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #0d1520;
+  margin-left: -8px;
+}
+
+.db-cmp-avatars img:first-child {
+  margin-left: 0;
+}
+
+.db-cmp-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-cmp-open-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #c9a667 0%, #a58042 100%);
+  color: #0d1520;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.db-cmp-clear-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f7f4ef;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.db-cmp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9940;
+  background: rgba(8, 13, 22, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.db-cmp-modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.db-cmp-sheet {
+  width: min(880px, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  background: #fdfcf9;
+  border-radius: 24px;
+  border: 1px solid rgba(184, 150, 90, 0.38);
+  box-shadow: 0 28px 60px -16px rgba(13, 21, 32, 0.45);
+  padding: 20px;
+  transform: translateY(32px) scale(0.96);
+  transition: transform 0.36s cubic-bezier(0.22, 1.22, 0.36, 1);
+}
+
+.db-cmp-modal-overlay.is-open .db-cmp-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.db-cmp-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.db-cmp-sheet-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #0d1520;
+}
+
+.db-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.db-cmp-col {
+  background: #ffffff;
+  border: 1px solid rgba(13, 21, 32, 0.1);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.db-cmp-col img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.db-cmp-col h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #0d1520;
+}
+
+.db-cmp-col-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #9e7b40;
+}
+
+.db-cmp-col-meta {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.db-cmp-col-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.db-cmp-col-actions .btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   34. 3D Ticket Flip & Check-in QR Pass (booking-success.php, check-booking.php)
+   ========================================================================== */
+.db-flip-stage {
+  perspective: 1400px;
+  position: relative;
+}
+
+.db-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.db-flip-front {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.db-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #0d1520 0%, #162436 100%);
+  color: #f7f4ef;
+  border-radius: inherit;
+  border: 1.5px solid rgba(184, 150, 90, 0.45);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  overflow: auto;
+}
+
+.db-qr-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4c787;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(184, 150, 90, 0.16);
+  border: 1px solid rgba(184, 150, 90, 0.35);
+}
+
+.db-qr-box {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  display: inline-grid;
+  place-items: center;
+}
+
+.db-qr-box svg {
+  width: 176px;
+  height: 176px;
+  display: block;
+}
+
+.db-qr-code-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.db-qr-meta-grid {
+  width: min(440px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.db-qr-meta-grid div span {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.db-qr-meta-grid div strong {
+  color: #f7f4ef;
+  font-weight: 600;
+}
+
+.db-ticket-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  background: #fdfcf9;
+  color: #0d1520;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.db-ticket-flip-btn:hover {
+  background: #0d1520;
+  color: #f7f4ef;
+  transform: translateY(-1px);
+}
+
+.db-flip-back .db-ticket-flip-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f7f4ef;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.db-flip-back .db-ticket-flip-btn:hover {
+  background: #b8965a;
+  color: #0d1520;
+}
+
+@media print {
+  .db-flip-back,
+  .db-ticket-flip-btn {
+    display: none !important;
+  }
+  .db-flip-inner {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   35. Dynamic Island Toast (Admin Flash + Site Alerts)
+   ========================================================================== */
+.db-island-toast-host {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+}
+
+.db-island-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 999px;
+  background: #0d1520;
+  color: #f7f4ef;
+  border: 1px solid rgba(184, 150, 90, 0.45);
+  box-shadow: 0 20px 44px -12px rgba(13, 21, 32, 0.48);
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-28px) scaleX(0.45) scaleY(0.8);
+  transition:
+    transform 0.44s cubic-bezier(0.22, 1.32, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.db-island-toast.is-open {
+  opacity: 1;
+  transform: translateY(0) scaleX(1) scaleY(1);
+}
+
+.db-island-toast.is-success {
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.db-island-toast.is-error {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.db-island-toast.is-warning {
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.db-island-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.db-island-toast.is-error .db-island-ico {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.db-island-toast.is-warning .db-island-ico {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.db-island-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+.db-island-msg {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 480px;
+}
+
+.db-si-eye {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.db-si-eye:hover {
+  background: rgba(13, 21, 32, 0.06);
+  color: #0d1520;
+}
+
+.db-si-eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+.db-si-eye .eye-off-icon {
+  display: none;
+}
+
+.db-si-eye.visible .eye-icon {
+  display: none;
+}
+
+.db-si-eye.visible .eye-off-icon {
+  display: block;
+}
+
+/* Đồng bộ pill bo tròn cho các ô ở tab Đăng Ký */
+#register-pane .input-wrapper input {
+  border-radius: 999px !important;
+  height: 50px;
+  background: #f8fafc;
+}
+
+#register-pane .input-wrapper input:focus {
+  background: #ffffff;
+}
